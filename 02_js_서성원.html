@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>오늘의 메뉴</h1>
+
+    <form action="" method="post">
+        <input type="button" value="제목을 녹색으로 바꾸기" id="btn1"><br>
+        글자색입력 <input type="text" id="title_color">
+        <input type="button" value="글자색바꾸기" id="btn2"><br>
+        <hr>
+        <input type="checkbox" id="chk">
+        단어 <input type="text" id="info"> <input type="button" value="단어저장" id="btn3">
+        <hr>
+        <span id="info2">* 단어가 출력 되요</span>
+    </form>
+</body>
+
+</html>
+<script>
+    window.onload = () => {
+        document.getElementById('btn1').addEventListener('click', () => {//1번
+            let t = document.getElementsByTagName('h1')[0];
+            t.innerText = '점심메뉴';
+            t.style.color = 'green';
+        })
+        document.getElementById('btn2').addEventListener('click', () => {//2+4번
+            let color = document.getElementById('title_color').value
+            let color_list = ['red', 'orange', 'blue', 'green'];
+            let title = document.getElementsByTagName('h1')[0];
+            if (color_list.includes(color)) {
+                title.style.color = color;
+            } else {
+                alert('다른색 사용 불가(가능한 색: red, orange, blue, green)');
+            }
+        });
+        let words = [];
+
+        document.getElementById('btn3').addEventListener('click', () => {//3+5번
+            let word = document.getElementById('info').value;
+
+            let check = document.getElementById('chk').checked;
+            let prtword = document.getElementById('info2');
+
+            if (check) {
+                words.push('<span style="color:green">' + word + '</span>');
+            } else {
+                words.push(word);
+            }
+
+            prtword.innerHTML = words.join(', ');
+            document.getElementById('info').value = '';
+
+        });
+
+
+
+    }
+</script>
+
+<!-- 문제1 제목을 녹색으로 바꾸기 버튼을 누르면 제목이 점심메뉴로 변경되고
+ 녹색으로 변경된다.-->
+
+<!-- 문제2 글자색을 입력하고 예를 들어 red, orange, blue, green
+     글자색 바꾸기 버튼을 클릭하면 글자색이 변경이 된다. -->
+
+<!-- 문제3 단어를 입력하면 입력된 단어가 누적되어 단어가 출력 되요 부분에
+    출력된다. 단어가 출력될 때는   첫번째단어, 두번째단어로 콤마로 구분한다.-->
+
+<!-- 문제4. 글자색 입력시 유효값 확인하가
+    문제2에서 글자색을 입력시 red, orange, blue, green 외에는 입력이 불가능하게 한다
+    다른색 입력시 예외처리는 다른색 사용 불가라고 알림창으로 나타나게 한다.
+    알림창은  alert() 함수이다. -->
+
+<!-- 문제5. 단어 앞에 체크 박스를 추가한다. 체크 박스가 클릭 된 상태에서 
+     단어 저장 버튼을 누르면 그 단어만는 녹색으로 표시한다. -->
