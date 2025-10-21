@@ -1,0 +1,87 @@
+기존 코드
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>오늘의 메뉴</h1>
+    <form action="" method="post">
+        <input type="button" value="제목을 녹색으로 바꾸기" id="btn1"><br>
+        글자색입력 <input type="text" id="title_color">
+        <input type="button" value="글자색바꾸기" id="btn2"><br>
+        <hr>
+        단어 <input type="text" id="info"> <input type="button" value="단어저장" id="btn3">
+        <hr>
+        <span id="info2">* 단어가 출력 되요</span>
+    </form>
+</body>
+</html>
+
+<script>
+<!--문제1번코드-->
+버튼이 눌리면 글자와 색깔을 바꿔주면 된다.
+document.getElementById('btn1').addEventListener('click', () => {
+            let t = document.getElementsByTagName('h1')[0];
+            t.innerText = '점심메뉴';
+            t.style.color = 'green';
+        });
+<!--문제2번코드-->
+버튼이 눌리면 (제목의)글자색을 바꾸기 위해 글자색을 입력해야 하는데.
+색깔과 타이틀을 선언후 title.style.color = color; 이 코드를 이용하면 됨.
+ document.getElementById('btn2').addEventListener('click', () => {
+            let color = document.getElementById('title_color').value
+            let title = document.getElementsByTagName('h1')[0];
+            title.style.color = color;
+        });
+<!--문제3번코드-->
+이 문제에서는 단어가 누적되어 출력시키기 위해 배열을 이용한다.
+먼저 let words = [ ];를 선언, 그 뒤에 다음과 같은 코드를 작성하는데 여기서
+push와 join함수를 알고가자 
+push는 배열에다가 값을 추가하는 것임.(자바로 따지자면 add)
+(배열예시 let arr = [1, 2]; 라면 arr.push(3)을 입력하면 arr은 이제 [1,2,3]이 된다.)
+words라는 배열에다가 push함수를 이용해 word를 입력 후 버튼을 누른 순서대로 넣게됨.
+join이라는 함수는 배열이름.join()의 형식을 갖는데,
+()사이에 들어가는 구분자로 배열이 출력된다.
+( 배열예시 let arr = [1,2,3];라면 arr.join(-)함수를 이용하면 "1-2-3" 이 출력되고 arr.join(,)라면 "1,2,3"이 출력된다.)
+ document.getElementById('btn3').addEventListener('click', () => {
+            let word = document.getElementById('info').value
+
+            let prtword = document.getElementById('info2');
+
+            words.push(word);
+
+            prtword.innerHTML = words.join(', ');
+
+        });
+<!--문제4번코드-->
+2번 코드에서 색깔이 바뀌는 것을 확인했다면 color_list의 색깔이 아니라면 알림창을 띄우기 위해
+ title.style.color = color; 이 코드에다가 조건을 걸어주면 된다.(alert함수 사용)
+if (color_list.includes(color)) {
+                title.style.color = color;
+            } else {
+                alert('다른색 사용 불가(가능한 색: red, orange, blue, green)');
+            }
+를 추가하면 문제가 해결 됩니다.
+
+
+<!--문제5번코드-->
+3번코드에서 단어가 누적되어 출력이 되는걸 확인했다면 
+먼저 16번 라인<hr> 다음에다가 
+<input type="checkbox" id="chk"> 코드로 체크박스를 만들어 준 뒤
+3번 코드에다가 let check= document.getElementById('chk').checked; word와prtword 사이에다가 선언 후
+if (check) {
+                words.push('<span style="color:green">'+word+'</span>');
+            } else {
+                words.push(word);
+            }
+를 추가하면 문제 5번은 해결 됩니다.
+여기서 .checked는  체크박스가 체크되어 있는지의 여부를 확인합니다.
+words.push();안에다가 '<span style="color:green">'+word+'</span>' 코드를 넣은 이유는
+체크가 되었다면(if(check) 그 후에 입력되는 단어(word) 는 초록색으로 바꾼다를 코드로 나타낸것이다. 
+
+마지막으로 
+document.getElementById('info').value = ''; 이 코드를 이용해서 입력창을 초기화하면 단어입력후 버튼클릭시 
+단어 입력창이 공백이 된다.
+</script>
